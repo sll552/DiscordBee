@@ -325,7 +325,7 @@ namespace MusicBeePlugin.UI
       this.labelImgurClientId.Name = "labelImgurClientId";
       this.labelImgurClientId.Size = new System.Drawing.Size(88, 15);
       this.labelImgurClientId.TabIndex = 19;
-      this.labelImgurClientId.Text = "Imgur Client ID";
+      this.labelImgurClientId.Text = "ImgBB API Key:";
       // 
       // textBoxImgurClientId
       // 
