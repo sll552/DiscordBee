@@ -96,16 +96,11 @@
     <Compile Include="DiscordTools\Assets\UploaderHealthInfo.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\CachingUploader.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\DelegatingUploader.cs" />
-    <Compile Include="DiscordTools\Assets\Uploader\ImgurUploader.cs" />
+    <Compile Include="DiscordTools\Assets\Uploader\ImgBBUploader.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\ResizingUploader.cs" />
     <Compile Include="DiscordTools\Assets\UploadResult.cs" />
     <Compile Include="DiscordTools\DiscordClient.cs" />
-    <Compile Include="ImgurClient\RateLimitHandler.cs" />
-    <Compile Include="ImgurClient\Types\ImgurImage.cs" />
-    <Compile Include="ImgurClient\Types\ImgurAlbum.cs" />
-    <Compile Include="ImgurClient\ImgurAuthenticator.cs" />
-    <Compile Include="ImgurClient\ImgurClient.cs" />
-    <Compile Include="ImgurClient\Types\ImgurResponse.cs" />
+
     <Compile Include="SortableBindingList.cs" />
     <Compile Include="LayoutHandler.cs" />
     <Compile Include="MusicBeeInterface.cs" />
@@ -177,12 +172,7 @@
     <PackageReference Include="Newtonsoft.Json">
       <Version>13.0.3</Version>
     </PackageReference>
-    <PackageReference Include="RestSharp">
-      <Version>109.0.1</Version>
-    </PackageReference>
-    <PackageReference Include="RestSharp.Serializers.NewtonsoftJson">
-      <Version>109.0.1</Version>
-    </PackageReference>
+
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Icons\MusicBee_Logo.png" />

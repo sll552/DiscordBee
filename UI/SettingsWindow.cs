@@ -58,7 +58,7 @@ namespace MusicBeePlugin.UI
       textBoxSmallImage.Text = settings.SmallImageText;
       textBoxSeparator.Text = settings.Separator;
       textBoxDiscordAppId.Text = settings.DiscordAppId.Equals(Settings.defaults["DiscordAppId"]) ? "" : settings.DiscordAppId;
-      textBoxImgurClientId.Text = settings.ImgurClientId.Equals(Settings.defaults["ImgurClientId"]) ? "" : settings.ImgurClientId;
+      textBoxImgurClientId.Text = settings.ImgBBApiKey.Equals(Settings.defaults["ImgBBApiKey"]) ? "" : settings.ImgBBApiKey;
       checkBoxPresenceUpdate.Checked = settings.UpdatePresenceWhenStopped;
       checkBoxShowTime.Checked = settings.ShowTime;
       checkBoxShowRemainingTime.Checked = settings.ShowRemainingTime;
@@ -102,7 +102,7 @@ namespace MusicBeePlugin.UI
       _settings.SmallImageText = textBoxSmallImage.Text;
       _settings.Separator = textBoxSeparator.Text;
       _settings.DiscordAppId = string.IsNullOrWhiteSpace(textBoxDiscordAppId.Text) ? null : textBoxDiscordAppId.Text;
-      _settings.ImgurClientId = string.IsNullOrWhiteSpace(textBoxImgurClientId.Text) ? null : textBoxImgurClientId.Text;
+      _settings.ImgBBApiKey = string.IsNullOrWhiteSpace(textBoxImgurClientId.Text) ? null : textBoxImgurClientId.Text;
       _settings.UpdatePresenceWhenStopped = checkBoxPresenceUpdate.Checked;
       _settings.ShowTime = checkBoxShowTime.Checked;
       _settings.ShowRemainingTime = checkBoxShowRemainingTime.Checked;
@@ -156,10 +156,10 @@ namespace MusicBeePlugin.UI
         return false;
       }
 
-      bool validateImgurClientId()
+      bool validateImgBBApiKey()
       {
-        if (textBoxImgurClientId.Text.Length != Settings.defaults["ImgurClientId"].Length
-          || textBoxImgurClientId.Text.Equals(Settings.defaults["ImgurClientId"]))
+        // ImgBB API keys are 32 hex characters
+        if (textBoxImgurClientId.Text.Length != 32)
         {
           textBoxImgurClientId.BackColor = Color.PaleVioletRed;
           return false;
@@ -168,7 +168,7 @@ namespace MusicBeePlugin.UI
         return true;
       }
 
-      if (checkBoxArtworkUpload.Checked && textBoxImgurClientId.Text.Length > 0 && !validateImgurClientId())
+      if (checkBoxArtworkUpload.Checked && textBoxImgurClientId.Text.Length > 0 && !validateImgBBApiKey())
       {
         return false;
       }

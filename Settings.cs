@@ -26,7 +26,7 @@ namespace MusicBeePlugin
       {"ButtonUrl", "https://www.last.fm/music/[Artist]/_/[TrackTitle]"},
       {"DiscordAppId", "409394531948298250"}, // prod
       //{"DiscordAppId", "408977077799354379"}, // dev
-      {"ImgurClientId", "09bef4c058080cd"},
+      {"ImgBBApiKey", ""},
     };
 
     public event EventHandler<SettingChangedEventArgs> SettingChanged;
@@ -107,20 +107,12 @@ namespace MusicBeePlugin
       }
     }
 
-    [DataMember] private string _imgurClientId;
+    [DataMember] private string _imgBBApiKey;
 
-    public string ImgurClientId
+    public string ImgBBApiKey
     {
-      get => _imgurClientId ?? defaults["ImgurClientId"];
-      set
-      {
-        if (value?.Equals(defaults["ImgurClientId"]) == true)
-        {
-          _imgurClientId = null;
-          return;
-        }
-        SetIfChanged("_imgurClientId", value);
-      }
+      get => _imgBBApiKey ?? defaults["ImgBBApiKey"];
+      set => SetIfChanged("_imgBBApiKey", value);
     }
 
     [DataMember] private bool? _updatePresenceWhenStopped;
