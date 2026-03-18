@@ -62,10 +62,6 @@ You can check the status of the uploader in MusicBee under `Tools -> DiscordBee 
 
 If the uploader becomes unhealthy only cached covers will work until it becomes healthy again.
 
-![Tools Menu](Screenshots/tools_menu.png)
-
-If the uploader becomes unhealthy only cached covers will work until it becomes healthy again.
-
 ### Buttons
 
 If you configure a custom button and would like to test it, you cannot click on the button yourself in the Discord client, this is per design and a limitation by Discord.
