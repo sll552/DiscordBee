@@ -54,12 +54,13 @@ If you are unhappy with your changes, you can always restore the defaults and sa
 
 ### Album Covers
 
-If the cover upload feature is enabled your album covers will be uploaded to an anonymous Imgur album. This album is unique to every instance of the plugin, so nothing is shared between users of the plugin.
-You don't need an Imgur account for this feature to work.
+If the cover upload feature is enabled your album covers will be uploaded to ImgBB. You will need a free API key from https://api.imgbb.com to use this feature.
 
-When enabling this feature it can take a few minutes until the uploads are working (suspectedly because of a delay in album creation). This only happens when the album is created the first time.
+You can check the status of the uploader in MusicBee under `Tools -> DiscordBee -> Uploader Health`.
 
-Imgur has rate limits regarding uploads, those are handled by the plugin. There is a global rate limit per application as well as per user. That means even if you did not upload any covers today, it might still not work for you. You can check the status of the uploader in MusicBee under `tools -> DiscordBee -> Uploader Health`.
+![Tools Menu](Screenshots/tools_menu.png)
+
+If the uploader becomes unhealthy only cached covers will work until it becomes healthy again.
 
 ![Tools Menu](Screenshots/tools_menu.png)
 
