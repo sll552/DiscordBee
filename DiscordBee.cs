@@ -29,7 +29,7 @@ namespace MusicBeePlugin
     private Settings _settings;
     private SettingsWindow _settingsWindow;
     private readonly Timer _updateTimer = new Timer(300);
-    private string _imgurAssetCachePath;
+    private string _workingDir;
     private string _imgurAlbum;
 
     public Plugin()
@@ -70,23 +70,22 @@ namespace MusicBeePlugin
       _about.Type = PluginType.General;
       _about.VersionMajor = 3;  // your plugin version
       _about.VersionMinor = 1;
-      _about.Revision = 0;
+      _about.Revision = 1;
       _about.MinInterfaceVersion = MinInterfaceVersion;
       _about.MinApiRevision = MinApiRevision;
       _about.ReceiveNotifications = ReceiveNotificationFlags.PlayerEvents;
       _about.ConfigurationPanelHeight = 0;   // height in pixels that musicbee should reserve in a panel for config settings. When set, a handle to an empty panel will be passed to the Configure function
 
-      var workingDir = _mbApiInterface.Setting_GetPersistentStoragePath() + _about.Name;
-      var settingsFilePath = $"{workingDir}\\{_about.Name}.settings";
-      _imgurAssetCachePath = $"{workingDir}\\{_about.Name}-Imgur.cache";
-      _imgurAlbum = $"{workingDir}\\{_about.Name}-Imgur.album";
+      _workingDir = _mbApiInterface.Setting_GetPersistentStoragePath() + _about.Name;
+      var settingsFilePath = $"{_workingDir}\\{_about.Name}.settings";
+      _imgurAlbum = $"{_workingDir}\\{_about.Name}-Imgur.album";
 
       _settings = Settings.GetInstance(settingsFilePath);
       _settings.SettingChanged += SettingChangedCallback;
 
       _discordClient.ArtworkUploadEnabled = _settings.UploadArtwork;
       _discordClient.DiscordId = _settings.DiscordAppId;
-      UpdateAssetManager(_imgurAssetCachePath, new ImgurUploader(_imgurAlbum, _settings.ImgurClientId));
+      UpdateArtworkAssetManager();
       ToolStripMenuItem mainMenuItem = (ToolStripMenuItem)_mbApiInterface.MB_AddMenuItem($"mnuTools/{_about.Name}", null, null);
       mainMenuItem.DropDown.Items.Add("Uploader Health", null, ShowUploaderHealth);
 
@@ -110,6 +109,13 @@ namespace MusicBeePlugin
       _assetUploaders.Clear();
       _assetUploaders.Add(actualUploader);
       _assetUploaders.Add(uploader);
+    }
+
+    private void UpdateArtworkAssetManager()
+    {
+      var cachePath = ArtworkUploaderFactory.GetCachePath(_workingDir, _about.Name, _settings);
+      var uploader = ArtworkUploaderFactory.Create(_settings, _imgurAlbum);
+      UpdateAssetManager(cachePath, uploader);
     }
 
     private void ShowUploaderHealth(object sender, EventArgs e)
@@ -138,9 +144,9 @@ namespace MusicBeePlugin
       {
         _discordClient.ArtworkUploadEnabled = _settings.UploadArtwork;
       }
-      if (e.SettingProperty.Equals("ImgurClientId"))
+      if (ArtworkUploaderFactory.IsArtworkUploaderSetting(e.SettingProperty))
       {
-        UpdateAssetManager(_imgurAssetCachePath, new ImgurUploader(_imgurAlbum, _settings.ImgurClientId));
+        UpdateArtworkAssetManager();
       }
     }
 
@@ -154,6 +160,7 @@ namespace MusicBeePlugin
       if (_settingsWindow == null)
       {
         _settingsWindow = new SettingsWindow(this, _settings);
+        S3SettingsInjector.Attach(_settingsWindow, _settings);
       }
 
       _settingsWindow.Show();

@@ -94,10 +94,12 @@
     <Compile Include="DiscordTools\Assets\AssetManager.cs" />
     <Compile Include="DiscordTools\Assets\IAssetUploader.cs" />
     <Compile Include="DiscordTools\Assets\UploaderHealthInfo.cs" />
+    <Compile Include="DiscordTools\Assets\Uploader\ArtworkUploaderFactory.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\CachingUploader.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\DelegatingUploader.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\ImgurUploader.cs" />
     <Compile Include="DiscordTools\Assets\Uploader\ResizingUploader.cs" />
+    <Compile Include="DiscordTools\Assets\Uploader\S3ArtworkUploader.cs" />
     <Compile Include="DiscordTools\Assets\UploadResult.cs" />
     <Compile Include="DiscordTools\DiscordClient.cs" />
     <Compile Include="ImgurClient\RateLimitHandler.cs" />
@@ -118,6 +120,7 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Settings.cs" />
+    <Compile Include="UI\S3SettingsInjector.cs" />
     <Compile Include="UI\SettingsWindow.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -171,6 +174,9 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="AWSSDK.S3">
+      <Version>4.0.22.2</Version>
+    </PackageReference>
     <PackageReference Include="DiscordRichPresence">
       <Version>1.1.3.18</Version>
     </PackageReference>
