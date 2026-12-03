@@ -7,9 +7,18 @@ indent_style = space
 indent_size = 2
 charset = utf-8
 trim_trailing_whitespace = true
-end_of_line=lf
-insert_final_newline=true
-csharp_using_directive_placement=inside_namespace:warning
+end_of_line = lf
+insert_final_newline = true
+
+# C#
+[*.cs]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+csharp_using_directive_placement = inside_namespace:warning
 
 # Xml files
 [*.xml]

@@ -54,12 +54,10 @@ If you are unhappy with your changes, you can always restore the defaults and sa
 
 ### Album Covers
 
-If the cover upload feature is enabled your album covers will be uploaded to an anonymous Imgur album. This album is unique to every instance of the plugin, so nothing is shared between users of the plugin.
-You don't need an Imgur account for this feature to work.
+If the cover upload feature is enabled, album covers are uploaded to FreeImageHost. Uploaded links are cached on this computer and are not shared between installs.
+You don't need a FreeImageHost account for the built-in API key to work.
 
-When enabling this feature it can take a few minutes until the uploads are working (suspectedly because of a delay in album creation). This only happens when the album is created the first time.
-
-Imgur has rate limits regarding uploads, those are handled by the plugin. There is a global rate limit per application as well as per user. That means even if you did not upload any covers today, it might still not work for you. You can check the status of the uploader in MusicBee under `tools -> DiscordBee -> Uploader Health`.
+FreeImageHost rate-limits uploads. The plugin pauses new uploads briefly when that happens, and covers that are already cached keep working. You can check the status of the uploader in MusicBee under `tools -> DiscordBee -> Uploader Health`.
 
 ![Tools Menu](Screenshots/tools_menu.png)
 
@@ -86,14 +84,9 @@ That means you need to upload one picture for each asset, all assets must be pre
 
 When you are done uploading the assets you can take your `Application ID` from the dashboard and insert it in the DiscordBee settings. Now DiscordBee will use your custom Name and assets.
 
-### Custom Imgur Client ID
+### Custom FreeImageHost API Key
 
-To circumvent the global rate limits you can use your own Imgur Client ID. This is only recommended if you experience that the uploader health is immediately (after first upload) false even if you haven't used DiscordBee for a day.
-
-To get a client ID you must register an application at Imgur. You need an account for that.
-Go to the [Registration Page](https://api.imgur.com/oauth2/addclient) and fill out the form by first selecting the 2nd option then selecting the 3rd for `Authorization type` (Anonymous), this dance is required for the form to ignore the URL that you don't need. You will receive a Client Id and a secret, you will only need the ID.
-
-Copy the ID and insert it in the DiscordBee Settings. The new Client ID will be used after changing the current song.
+If the shared key is rate limited, you can use your own FreeImageHost API key. The key is 32 hexadecimal characters. Paste it into the DiscordBee settings and save. DiscordBee uses the new key immediately.
 
 ## Screenshots
 

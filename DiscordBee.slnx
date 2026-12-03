@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="DiscordBee.csproj" Id="f5d46ba1-6f21-40ef-9695-46105ccacd08">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+  <Project Path="DiscordRPC/DiscordRPC.csproj" />
+</Solution>
